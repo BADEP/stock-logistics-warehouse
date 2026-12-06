@@ -44,7 +44,7 @@ class TestStockDemandEstimate(TransactionCase):
     @classmethod
     def _create_user(cls, login, groups, company):
         group_ids = [group.id for group in groups]
-        return cls.res_users_model.create(
+        user = cls.res_users_model.create(
             {
                 "name": login,
                 "login": login,
@@ -55,6 +55,7 @@ class TestStockDemandEstimate(TransactionCase):
                 "group_ids": [(6, 0, group_ids)],
             }
         )
+        return user
 
     def test_01_create_estimate(self):
         """Crete an estimate entering manually the date from and date to."""

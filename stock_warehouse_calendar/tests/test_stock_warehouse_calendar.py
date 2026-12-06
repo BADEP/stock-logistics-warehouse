@@ -9,7 +9,7 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestStockWarehouseCalendar(BaseCommon):
-    _test_user_groups = None
+    _test_user_groups = ("stock.group_stock_manager",)
 
     @classmethod
     def setUpClass(cls):

@@ -10,8 +10,8 @@
     "category": "Warehouse",
     "depends": ["stock"],
     "data": [
-        "views/stock_demand_estimate_view.xml",
         "security/ir.access.csv",
+        "views/stock_demand_estimate_view.xml",
     ],
     "license": "LGPL-3",
     "installable": True,
