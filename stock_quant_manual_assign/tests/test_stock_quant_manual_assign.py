@@ -11,9 +11,9 @@ class TestStockQuantManualAssign(TransactionCase):
         super().setUpClass()
         cls.quant_assign_wizard = cls.env["assign.manual.quants"]
         cls.product = cls.env["product.product"].create(
-            {"name": "Product 4 test", "type": "product"}
+            {"name": "Product 4 test", "type": "consu", "is_storable": True}
         )
-        cls.location_src = cls.env.ref("stock.stock_location_locations_virtual")
+        cls.location_src = cls.env.ref("stock.stock_location_stock")
         cls.location_dst = cls.env.ref("stock.stock_location_customers")
         cls.picking_type_out = cls.env["ir.model.data"]._xmlid_to_res_id(
             "stock.picking_type_out"
@@ -37,10 +37,9 @@ class TestStockQuantManualAssign(TransactionCase):
         )
         cls.move = cls.env["stock.move"].create(
             {
-                "name": cls.product.name,
                 "product_id": cls.product.id,
                 "product_uom_qty": 400.0,
-                "product_uom": cls.product.uom_id.id,
+                "uom_id": cls.product.uom_id.id,
                 "location_id": cls.location_src.id,
                 "location_dest_id": cls.location_dst.id,
                 "picking_id": cls.picking.id,
